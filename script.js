@@ -63,7 +63,8 @@ const CARDS = [
       '99% better than ridge regression, 88% better than the foundation-model baseline'
     ],
     stack: ['Transformers', 'Python', 'Meta-learning', 'Time series'],
-    url: 'https://kdd-milets.github.io/milets2026/', linkLabel: 'KDD MILETS 2026'
+    url: 'https://kdd-milets.github.io/milets2026/accepted%20papers/23Time-Series%20Transformers%20for%20Battery%20Life%20Estimation%20(4).pdf',
+    linkLabel: 'Read the paper'
   },
   {
     id: 'split', cat: 'Projects', areas: ['Full-stack', 'Mobile'], title: 'SplitABill', org: 'Mobile app', kind: 'cover',
@@ -145,7 +146,7 @@ const EXPS = [
       'Developed modular React dashboards that let teams compare AI agent productivity and adoption across users and organizations'
     ] },
   { id: 'sbuai', areas: ['AI/ML'], domain: 'stonybrook.edu', org: 'Stony Brook AI Innovation Institute', title: 'Deep Learning Researcher', dates: 'Aug 2025 – Jun 2026', url: 'https://ai.stonybrook.edu/',
-    bullets: ['Paper accepted to KDD MILETS ’26', 'Transformer + meta-learning models for battery remaining useful life'] },
+    bullets: [{ text: 'Paper accepted to ', link: 'KDD MILETS ’26', url: 'https://kdd-milets.github.io/milets2026/' }, 'Transformer + meta-learning models for battery remaining useful life'] },
   { id: 'eyecando', areas: ['Frontend'], domain: 'eyecando.org', logo: 'img/logos/eyecando.png', org: 'EyeCanDo', title: 'Front-end Developer', dates: 'Feb 2025 – May 2025', url: 'https://eyecando.org/',
     bullets: ['Redesigned the lab website', 'Improved page load by 30%, achieved better accessibility and mobile support'] },
   { id: 'jpmc', areas: ['Full-stack', 'AI/ML'], domain: 'jpmorganchase.com', org: 'JPMorgan Chase', title: 'AI Fellow', dates: 'Aug 2024 – Dec 2024', url: 'https://www.jpmorganchase.com/',
@@ -422,6 +423,10 @@ function logoHTML(e) {
   return `<span class="exp-logo" data-initial="${esc(e.org[0])}"><img src="${src}" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"></span>`;
 }
 
+/* A bullet is plain text, or { text, link, url, after } to link part of it. */
+const bulletHTML = (b) => typeof b === 'string' ? esc(b)
+  : `${esc(b.text || '')}<a href="${esc(b.url)}" target="_blank" rel="noopener" class="experience-link">${esc(b.link)}</a>${esc(b.after || '')}`;
+
 function renderExp() {
   $('#exp-list').innerHTML = EXPS.map((e) => {
     const open = e.id === openExp;
@@ -437,7 +442,7 @@ function renderExp() {
         ${e.intro ? `<p class="exp-intro">${esc(e.intro)}</p>` : ''}
         ${e.groups
           ? e.groups.map((g) => `<div class="exp-group"><h3 class="exp-group-title">${esc(g.heading)}</h3><ul>${g.items.map((b) => `<li>${esc(b)}</li>`).join('')}</ul></div>`).join('')
-          : `<ul>${e.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>`}
+          : `<ul>${e.bullets.map((b) => `<li>${bulletHTML(b)}</li>`).join('')}</ul>`}
         ${e.stack ? `<div class="stack">${e.stack.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
         <a class="u mono-link" href="${e.url}" target="_blank" rel="noopener">Visit ${esc(e.org)} ↗</a>
       </div>` : ''}
