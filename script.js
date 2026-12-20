@@ -110,7 +110,7 @@ const CARDS = [
 
 const EXPS = [
   { id: 'mercury', areas: ['Full-stack', 'Agent'], domain: 'mercury.com', org: 'Mercury', title: 'Software Engineering Intern', dates: 'Sep 2026 – Now', url: 'https://mercury.com/',
-    intro: 'Building AI tools for Mercury’s customer support team, which serves 450K+ customers: a pipeline that finds what the support chatbot can’t answer and drafts the fix, and a Copilot that helps agents resolve cases faster.',
+    intro: 'Building AI tools that help Mercury’s support team serve 450K+ customers.',
     groups: [
       { heading: 'Knowledge-gap pipeline', items: [
         'Built an LLM-powered pipeline in TypeScript that clusters ~59K monthly chatbot conversations into ranked knowledge gaps where the bot escalates to humans, then drafts help articles to close them',
