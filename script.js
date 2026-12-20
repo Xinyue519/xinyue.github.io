@@ -3,26 +3,27 @@
    ========================================================= */
 const CARDS = [
   {
-    id: 'mercury', cat: 'Engineering', areas: ['Frontend', 'Agent'], title: 'Support Copilot, built from scratch', org: 'Mercury · 2026',
-    kind: 'stat', bg: '#E9EAF0', fg: '#141414', kicker: 'Copilot · Command', big: '450K+', sub: 'customers served by the support tools',
-    summary: 'A new Copilot interface for Mercury’s customer support team, designed and built from scratch to bring AI-powered workflows into support and modernize legacy Zendesk functionality.',
+    id: 'mercury', cat: 'Engineering', areas: ['Full-stack', 'Agent'], title: 'AI knowledge gaps & support Copilot', org: 'Mercury · 2026',
+    kind: 'stat', bg: '#E9EAF0', fg: '#141414', kicker: 'LLM pipeline · Copilot', big: '59K', sub: 'chatbot conversations clustered a month',
+    summary: 'An LLM-powered pipeline that finds where Mercury’s support chatbot escalates to humans, ranks those knowledge gaps and drafts help articles to close them, plus an AI support Copilot for agents serving 450K+ customers.',
     points: [
-      'Designed and built the Copilot interface from scratch in React and TypeScript, working with engineers on AI-powered support workflows',
-      'Modernized legacy Zendesk functionality supporting Mercury’s 450K+ customers',
-      'Built AI-powered shortcut recommendations in Command so agents reach the right support action faster',
-      'Engineered and optimized customer-facing UI components, debugging frontend issues to improve reliability and consistency'
+      'Built an LLM-powered pipeline in TypeScript that clusters ~59K monthly chatbot conversations into ranked knowledge gaps where the bot escalates to humans, then drafts help articles to close them',
+      'Orchestrated 2 daily Temporal workflows chaining LLM steps (embedding, pgvector clustering, retrieval, resolution extraction, drafting) with versioned prompts and kill switches',
+      'Developed a human-in-the-loop React dashboard for CX to review AI-detected gaps and drafts, using their feedback to tune prompts and similarity thresholds',
+      'Extended an AI support Copilot for agents serving 450K+ customers with a case rule engine feeding guidance to the model via tool calls, and a RAG pipeline recommending next-step actions'
     ],
-    stack: ['React', 'TypeScript', 'AI workflows', 'Zendesk'],
-    url: 'https://mercury.com/command', linkLabel: 'About Command'
+    stack: ['TypeScript', 'React', 'Temporal', 'pgvector', 'LLMs', 'RAG', 'Tool calling'],
+    url: 'https://mercury.com/', linkLabel: 'About Mercury'
   },
   {
     id: 'datadog', cat: 'Engineering', areas: ['Full-stack'], title: 'ROI analytics for AI agents', org: 'Datadog · 2026',
     kind: 'stat', bg: '#141414', fg: '#FAFAF8', kicker: 'Agent Console', big: '8K+', sub: 'metrics a day, event-driven',
     summary: 'A full-stack ROI feature in Datadog’s Agent Console that turns Jira and GitHub activity into productivity analytics for engineering AI agents.',
     points: [
-      'Go microservice ingesting Jira webhooks through Kafka consumers, generating 8K+ daily metrics',
-      'Modular React dashboards built from reusable components',
-      'Kubernetes + gRPC services in production; user fetching 18% faster',
+      'Built and deployed a full-stack platform measuring the ROI of engineering AI agents from Jira and GitHub activity',
+      'Event-driven Go microservice consuming Jira webhooks through Kafka, generating 8,000+ daily AI agent productivity metrics, with a PostgreSQL schema migration and historical backfill',
+      '2 Kubernetes-hosted gRPC services aggregating user and organization data, cutting data retrieval latency by 18%',
+      'Modular React dashboards comparing AI agent productivity and adoption across users and organizations',
       'Helped ship the Agent Console demo for the DASH keynote'
     ],
     stack: ['Go', 'React', 'Kafka', 'Kubernetes', 'gRPC', 'PostgreSQL'],
@@ -64,11 +65,12 @@ const CARDS = [
     kind: 'stat', bg: '#F3F0EA', fg: '#141414', kicker: 'AI Fellowship · team lead', big: '93%', sub: 'prediction accuracy on 14K+ deals',
     summary: 'Led a team of 4 building a chatbot that helps investors find high-potential startups, backed by a neural network trained on historical investment data.',
     points: [
-      'Neural-network pipeline over 14,000+ startup investments',
+      'Built Node.js REST APIs and backend services serving ML model predictions to downstream applications',
+      'Data processing pipelines that clean and transform 14,000+ records for training and running prediction models',
       'React + Node.js chatbot front end',
       'Helped investors surface fitting opportunities from historical data'
     ],
-    stack: ['React', 'Node.js', 'Neural networks'],
+    stack: ['Node.js', 'REST APIs', 'React', 'Neural networks'],
     url: 'https://www.jpmorganchase.com/', linkLabel: 'JPMorgan Chase'
   },
   {
@@ -80,10 +82,15 @@ const CARDS = [
   },
   {
     id: 'nutri', cat: 'Projects', areas: ['Full-stack', 'Agent'], title: 'NutriBot', org: 'AI meal planner', kind: 'cover',
-    summary: 'An AI meal-planning assistant that recommends recipes based on your input.',
-    points: [],
-    stack: ['React', 'FastAPI', 'Python', 'Qdrant', 'Redis', 'OpenAI API'],
-    url: 'https://github.com/Xinyue519/meal_planner', linkLabel: 'View on GitHub'
+    summary: 'An AI-native meal-planning assistant that gives personalized recipe recommendations through natural, multi-turn conversations, with voice support.',
+    points: [
+      'End-to-end full-stack app with FastAPI, React, OpenAI API and SerpAPI, recommending recipes through multi-turn conversations',
+      'RAG architecture with Qdrant and embeddings, plus backend logic for dietary filters, calorie tracking and context-aware responses',
+      'Google TTS integration for voice support',
+      'Containerized with Docker, with Redis caching to improve response latency and scalability'
+    ],
+    stack: ['React', 'FastAPI', 'Python', 'OpenAI API', 'SerpAPI', 'Qdrant', 'Redis', 'Docker', 'Google TTS'],
+    url: 'https://github.com/Xinyue519/nutribot', linkLabel: 'View on GitHub'
   },
   {
     id: 'hopper', cat: 'Projects', areas: ['Game dev'], title: 'Captain Hopper', org: 'Unity · Hackathon', kind: 'cover', kicker: 'Hackathon winner',
@@ -102,20 +109,30 @@ const CARDS = [
 ];
 
 const EXPS = [
-  { id: 'mercury', areas: ['Frontend', 'Agent'], domain: 'mercury.com', org: 'Mercury', title: 'Software Engineer Intern', dates: 'Sep 2026 – Now', url: 'https://mercury.com/',
+  { id: 'mercury', areas: ['Full-stack', 'Agent'], domain: 'mercury.com', org: 'Mercury', title: 'Software Engineering Intern', dates: 'Sep 2026 – Now', url: 'https://mercury.com/',
     bullets: [
-      'Designed and built a new Copilot interface from scratch using React and TypeScript, collaborating with engineers to develop AI-powered support workflows and modernize legacy Zendesk functionality supporting Mercury’s 450K+ customer base',
-      'Engineered and optimized customer-facing UI components using React and TypeScript, debugging frontend issues and improving application reliability and consistency across Mercury’s fintech platform',
-      'Developed AI-powered shortcut recommendation actions in Command, streamlining agent workflows and accelerating access to relevant support actions'
+      'Built an LLM-powered pipeline in TypeScript that clusters ~59K monthly chatbot conversations into ranked knowledge gaps where the bot escalates to humans, then drafts help articles to close them',
+      'Orchestrated 2 daily Temporal workflows chaining LLM steps (embedding, pgvector clustering, retrieval, resolution extraction, drafting) with versioned prompts and kill switches',
+      'Developed a human-in-the-loop React dashboard for CX to review AI-detected gaps and drafts, using their feedback to tune prompts and similarity thresholds',
+      'Extended an AI support Copilot for agents serving 450K+ customers with a case rule engine feeding guidance to the model via tool calls, and a RAG pipeline recommending next-step actions'
     ] },
-  { id: 'datadog', areas: ['Full-stack'], domain: 'datadoghq.com', org: 'Datadog', title: 'Software Engineer Intern', dates: 'May 2026 – Aug 2026', url: 'https://www.datadoghq.com/',
-    bullets: ['Full-stack ROI analytics for AI agents in Agent Console (Go, React, Kubernetes, PostgreSQL)', 'Kafka-based Go microservice generating 8K+ daily metrics', 'gRPC + Kubernetes services; user fetching 18% faster'] },
+  { id: 'datadog', areas: ['Full-stack'], domain: 'datadoghq.com', org: 'Datadog', title: 'Software Engineering Intern', dates: 'May 2026 – Aug 2026', url: 'https://www.datadoghq.com/',
+    bullets: [
+      'Built and deployed a full-stack platform measuring the ROI of engineering AI agents, turning Jira and GitHub activity into productivity insights (Go, React, Kubernetes, PostgreSQL)',
+      'Engineered an event-driven Go microservice consuming Jira webhooks through Kafka to generate 8,000+ daily AI agent productivity metrics, with a PostgreSQL schema migration and historical backfill',
+      'Designed and deployed 2 Kubernetes-hosted gRPC services aggregating user and organization data for agent analytics, reducing data retrieval latency by 18%',
+      'Developed modular React dashboards that let teams compare AI agent productivity and adoption across users and organizations'
+    ] },
   { id: 'sbuai', areas: ['AI/ML'], domain: 'stonybrook.edu', org: 'Stony Brook AI Innovation Institute', title: 'Deep Learning Researcher', dates: 'Aug 2025 – Jun 2026', url: 'https://ai.stonybrook.edu/',
     bullets: ['Paper accepted to KDD MILETS ’26', 'Transformer + meta-learning models for battery remaining useful life'] },
   { id: 'eyecando', areas: ['Frontend'], domain: 'eyecando.org', logo: 'img/logos/eyecando.png', org: 'EyeCanDo', title: 'Front-end Developer', dates: 'Feb 2025 – May 2025', url: 'https://eyecando.org/',
     bullets: ['Redesigned the lab website', 'Improved page load by 30%, achieved better accessibility and mobile support'] },
   { id: 'jpmc', areas: ['Full-stack', 'AI/ML'], domain: 'jpmorganchase.com', org: 'JPMorgan Chase', title: 'AI Fellow', dates: 'Aug 2024 – Dec 2024', url: 'https://www.jpmorganchase.com/',
-    bullets: ['Led a team of 4 on an AI investment chatbot recommending startups', '93% prediction accuracy on 14K+ investments Kaggle data'] },
+    bullets: [
+      'Built Node.js REST APIs and backend services to serve ML model predictions to downstream applications',
+      'Engineered data processing pipelines to clean and transform 14,000+ records for training and running prediction models',
+      'Led a team of 4 on an AI investment chatbot recommending startups'
+    ] },
   { id: 'btai', areas: ['AI/ML'], domain: 'tech.cornell.edu', org: 'Cornell Tech', title: 'AI Fellow', dates: 'May 2024 – May 2025', url: 'https://tech.cornell.edu/',
     bullets: ['Selected from 3,000+ applicants', 'Scalable ML pipelines with testing and validation for reproducibility'] },
   { id: 'elitelink', areas: ['AI/ML'], domain: 'elitelinkadmission.com', org: 'EliteLink', title: 'Research Assistant', dates: 'Jul 2023 – Jul 2024', url: 'https://www.elitelinkadmission.com/',
