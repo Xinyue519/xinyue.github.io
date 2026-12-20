@@ -41,6 +41,19 @@ const CARDS = [
     url: 'https://github.com/Xinyue519/seated', linkLabel: 'View on GitHub'
   },
   {
+    id: 'wishly', cat: 'Projects', areas: ['Full-stack'], title: 'Wishly', org: 'Wishlist app', kind: 'cover',
+    summary: 'A wishlist app where you paste any product link and it pulls in the photo, title and price, with lists you can keep private or share with friends.',
+    points: [
+      'Link scraper that reads JSON-LD, Open Graph and microdata, with a Shopify product-data fallback for stores that block automated lookups',
+      '“Add to Wishly” bookmarklet that captures product details from the page you’re already viewing',
+      'Supabase Postgres with Row Level Security so each user only sees their own lists, plus Google sign-in',
+      'Public or private share links served through a security-definer function, and PDF export',
+      'Deployed on Vercel with a serverless lookup function'
+    ],
+    stack: ['JavaScript', 'Node.js', 'Supabase', 'PostgreSQL', 'Vercel', 'Google OAuth'],
+    url: 'https://wishly-lac.vercel.app/', linkLabel: 'Try Wishly'
+  },
+  {
     id: 'kdd', cat: 'Research', areas: ['AI/ML'], title: 'Time-series transformers for battery life', org: 'KDD MILETS ’26',
     kind: 'stat', bg: '#ECECE7', fg: '#141414', kicker: 'Published paper', big: '99%', sub: 'improvement over the ridge baseline',
     summary: 'Forecasting the remaining useful life of lithium-ion batteries with transformer-based time-series models and meta-learning, at the Stony Brook AI Innovation Institute.',
@@ -236,6 +249,19 @@ function coverHTML(id) {
         </div>
       </div>`;
     }
+    case 'wishly':
+      return `<div class="cv cv-wishly" role="img" aria-label="Wishly cover: a pasted product link turned into a wishlist item with photo and price">
+        <div class="stackw">
+          <div class="cv-card paste"><span class="mono url">store.moma.org/products/flos-ic…</span><span class="btn">Add</span></div>
+          <div class="cv-card item">
+            <div class="photo" aria-hidden="true">
+              <svg viewBox="0 0 60 80"><circle cx="30" cy="18" r="13" fill="#FFF6E0" stroke="#C9A24A" stroke-width="2.5"/><line x1="30" y1="31" x2="30" y2="70" stroke="#C9A24A" stroke-width="3"/><ellipse cx="30" cy="72" rx="13" ry="3.5" fill="#C9A24A"/></svg>
+            </div>
+            <div class="info"><b>Flos IC floor lamp</b><small class="mono">STORE.MOMA.ORG</small><span class="hearts">♥♥♡</span></div>
+            <span class="price">$1,115</span>
+          </div>
+        </div>
+      </div>`;
     case 'seated':
       return `<div class="cv cv-seated" role="img" aria-label="Seated cover: a chat booking a table, with the agent's step-by-step trace">
         <div class="chat">
@@ -303,7 +329,7 @@ function renderFilters() {
 const PERSONAL_ICON = '<svg class="org-logo org-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>';
 const RESEARCH_ICON = '<svg class="org-logo org-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v7.5a2 2 0 0 1-.2.9L4.7 20.5a1 1 0 0 0 .9 1.5h12.8a1 1 0 0 0 .9-1.5l-5.1-10.1a2 2 0 0 1-.2-.9V2M8.5 2h7M7 16h10"/></svg>';
 const RESEARCH_SRC = { kdd: 'KDD MILETS', adhd: 'Kaggle', };
-const YEARS = { seated: 2026, split: 2026, nutri: 2025, hopper: 2025, kdd: 2026, adhd: 2025, airbnb: 2024 };
+const YEARS = { seated: 2026, wishly: 2026, split: 2026, nutri: 2025, hopper: 2025, kdd: 2026, adhd: 2025, airbnb: 2024 };
 const orgLabel = (c) => {
   const yr = YEARS[c.id] ? ` · ${YEARS[c.id]}` : '';
   if (c.cat === 'Projects') return `Personal project${yr}`;
