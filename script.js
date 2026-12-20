@@ -110,12 +110,21 @@ const CARDS = [
 
 const EXPS = [
   { id: 'mercury', areas: ['Full-stack', 'Agent'], domain: 'mercury.com', org: 'Mercury', title: 'Software Engineering Intern', dates: 'Sep 2026 – Now', url: 'https://mercury.com/',
-    bullets: [
-      'Built an LLM-powered pipeline in TypeScript that clusters ~59K monthly chatbot conversations into ranked knowledge gaps where the bot escalates to humans, then drafts help articles to close them',
-      'Orchestrated 2 daily Temporal workflows chaining LLM steps (embedding, pgvector clustering, retrieval, resolution extraction, drafting) with versioned prompts and kill switches',
-      'Developed a human-in-the-loop React dashboard for CX to review AI-detected gaps and drafts, using their feedback to tune prompts and similarity thresholds',
-      'Extended an AI support Copilot for agents serving 450K+ customers with a case rule engine feeding guidance to the model via tool calls, and a RAG pipeline recommending next-step actions'
-    ] },
+    intro: 'Building AI tools for Mercury’s customer support team, which serves 450K+ customers: a pipeline that finds what the support chatbot can’t answer and drafts the fix, and a Copilot that helps agents resolve cases faster.',
+    groups: [
+      { heading: 'Knowledge-gap pipeline', items: [
+        'Built an LLM-powered pipeline in TypeScript that clusters ~59K monthly chatbot conversations into ranked knowledge gaps where the bot escalates to humans, then drafts help articles to close them',
+        'Orchestrated 2 daily Temporal workflows chaining LLM steps (embedding, pgvector clustering, retrieval, resolution extraction, drafting) with versioned prompts and kill switches',
+        'Developed a human-in-the-loop React dashboard for CX to review AI-detected gaps and drafts, using their feedback to tune prompts and similarity thresholds'
+      ] },
+      { heading: 'Support Copilot', items: [
+        'Designed and built a new Copilot interface from scratch in React and TypeScript, collaborating with engineers on AI-powered support workflows and modernizing legacy Zendesk functionality',
+        'Extended the Copilot with a case rule engine that feeds guidance to the model via tool calls, and a RAG pipeline recommending next-step actions',
+        'Developed AI-powered shortcut recommendations in Command, so agents reach the right support action faster',
+        'Engineered and optimized customer-facing UI components, debugging frontend issues to improve reliability and consistency across Mercury’s platform'
+      ] }
+    ],
+    stack: ['TypeScript', 'React', 'Temporal', 'pgvector', 'LLMs', 'RAG', 'Tool calling', 'Zendesk'] },
   { id: 'datadog', areas: ['Full-stack'], domain: 'datadoghq.com', org: 'Datadog', title: 'Software Engineering Intern', dates: 'May 2026 – Aug 2026', url: 'https://www.datadoghq.com/',
     bullets: [
       'Built and deployed a full-stack platform measuring the ROI of engineering AI agents, turning Jira and GitHub activity into productivity insights (Go, React, Kubernetes, PostgreSQL)',
@@ -400,7 +409,11 @@ function renderExp() {
         <span class="exp-sign" aria-hidden="true">${open ? '−' : '+'}</span>
       </button>
       ${open ? `<div class="exp-body">
-        <ul>${e.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
+        ${e.intro ? `<p class="exp-intro">${esc(e.intro)}</p>` : ''}
+        ${e.groups
+          ? e.groups.map((g) => `<div class="exp-group"><h3 class="exp-group-title">${esc(g.heading)}</h3><ul>${g.items.map((b) => `<li>${esc(b)}</li>`).join('')}</ul></div>`).join('')
+          : `<ul>${e.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>`}
+        ${e.stack ? `<div class="stack">${e.stack.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
         <a class="u mono-link" href="${e.url}" target="_blank" rel="noopener">Visit ${esc(e.org)} ↗</a>
       </div>` : ''}
     </div>`;
