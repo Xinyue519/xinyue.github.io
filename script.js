@@ -63,8 +63,7 @@ const CARDS = [
       '99% better than ridge regression, 88% better than the foundation-model baseline'
     ],
     stack: ['Transformers', 'Python', 'Meta-learning', 'Time series'],
-    url: 'https://kdd-milets.github.io/milets2026/accepted%20papers/23Time-Series%20Transformers%20for%20Battery%20Life%20Estimation%20(4).pdf',
-    linkLabel: 'Read the paper'
+    url: 'https://kdd-milets.github.io/milets2026/', linkLabel: 'KDD MILETS 2026'
   },
   {
     id: 'split', cat: 'Projects', areas: ['Full-stack', 'Mobile'], title: 'SplitABill', org: 'Mobile app', kind: 'cover',
