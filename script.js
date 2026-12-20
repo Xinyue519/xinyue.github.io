@@ -259,7 +259,7 @@ function mediaHTML(c) {
 /* =========================================================
    Tabs (hash-routed so each tab has its own link)
    ========================================================= */
-const TABS = ['projects', 'experience', 'about', 'blog'];
+const TABS = ['projects', 'experience', 'about'];
 
 function showTab(name, { scroll = true } = {}) {
   if (name === 'work') name = 'projects'; // old links
