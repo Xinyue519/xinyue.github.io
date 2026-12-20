@@ -13,7 +13,7 @@ const CARDS = [
       'Extended an AI support Copilot for agents serving 450K+ customers with a case rule engine feeding guidance to the model via tool calls, and a RAG pipeline recommending next-step actions'
     ],
     stack: ['TypeScript', 'React', 'Temporal', 'pgvector', 'LLMs', 'RAG', 'Tool calling'],
-    url: 'https://mercury.com/', linkLabel: 'About Mercury'
+    url: 'https://mercury.com/command', linkLabel: 'About Command'
   },
   {
     id: 'datadog', cat: 'Engineering', areas: ['Full-stack'], title: 'ROI analytics for AI agents', org: 'Datadog · 2026',
